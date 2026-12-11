@@ -42,6 +42,8 @@ let lastCpuPercent: number = round2(
     ? Math.min(100, Math.max(0, (1 - prevCpuSample.idle / prevCpuSample.total) * 100))
     : 0
 );
+let lastCpuReadAtMs = 0;
+let cachedCpuPercent = lastCpuPercent;
 
 function round2(n: number): number {
   return Math.round(n * 100) / 100;
@@ -68,15 +70,20 @@ function readDiskStatsGb(): { usedGb: number; totalGb: number } {
  * No synthetic sine waves or random jitter.
  */
 export function readRealHostTelemetry(): RealHostTelemetrySnapshot {
-  const currCpu = readCpuTotals();
-  const deltaTotal = currCpu.total - prevCpuSample.total;
-  const deltaIdle = Math.max(0, currCpu.idle - prevCpuSample.idle);
-  if (deltaTotal > 0) {
-    lastCpuPercent = round2(Math.min(100, Math.max(0, (1 - deltaIdle / deltaTotal) * 100)));
-    prevCpuSample = currCpu;
+  const nowMs = Date.now();
+  if (nowMs - lastCpuReadAtMs >= 250) {
+    const currCpu = readCpuTotals();
+    const deltaTotal = currCpu.total - prevCpuSample.total;
+    const deltaIdle = Math.max(0, currCpu.idle - prevCpuSample.idle);
+    if (deltaTotal > 0) {
+      lastCpuPercent = round2(Math.min(100, Math.max(0, (1 - deltaIdle / deltaTotal) * 100)));
+      prevCpuSample = currCpu;
+    }
+    cachedCpuPercent = lastCpuPercent;
+    lastCpuReadAtMs = nowMs;
   }
 
-  const cpuPercent = lastCpuPercent;
+  const cpuPercent = cachedCpuPercent;
   const totalBytes = os.totalmem();
   const freeBytes = os.freemem();
   const memTotalGb = round2(totalBytes / (1024 ** 3));

@@ -63,13 +63,42 @@ export function isSafeServerEndpointUrl(rawUrl?: string): string | null {
   if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
     return null;
   }
-  // Always block cloud metadata & link-local addresses
-  const host = parsed.hostname.toLowerCase();
+  if (parsed.username || parsed.password) {
+    return null;
+  }
+
+  const host = parsed.hostname.toLowerCase().replace(/^\[|\]$/g, '');
+  const isPrivateIpv4 = (address: string): boolean => {
+    const parts = address.split('.').map((part) => Number(part));
+    if (parts.length !== 4 || parts.some((part) => !Number.isInteger(part) || part < 0 || part > 255)) {
+      return false;
+    }
+    const [a, b, c] = parts;
+    return (
+      a === 0 ||
+      a === 10 ||
+      a === 127 ||
+      (a === 169 && b === 254) ||
+      (a === 172 && b >= 16 && b <= 31) ||
+      (a === 192 && b === 168) ||
+      (a === 100 && b >= 64 && b <= 127) ||
+      (a === 198 && (b === 18 || b === 19)) ||
+      (a >= 224) ||
+      c === 0 && a === 192 && b === 0
+    );
+  };
+  const normalized = host.replace(/^::ffff:/, '');
   if (
+    host === 'localhost' ||
+    host.endsWith('.localhost') ||
+    host === '::1' ||
+    host === '::' ||
+    host.startsWith('fc') ||
+    host.startsWith('fd') ||
+    host.startsWith('fe80') ||
     host === '169.254.169.254' ||
-    host.startsWith('169.254.') ||
     host === 'metadata.google.internal' ||
-    host === '[::1]'
+    isPrivateIpv4(normalized)
   ) {
     return null;
   }
@@ -560,6 +589,7 @@ export async function defaultRemoteVllmFetcher(input: {
             },
           }),
           signal: AbortSignal.timeout(3500),
+          redirect: 'manual',
         });
         if (mcpRes.ok) {
           mcpNote = 'MCP JSON-RPC OK';
@@ -595,6 +625,7 @@ export async function defaultRemoteVllmFetcher(input: {
         ],
       }),
       signal: AbortSignal.timeout(8000),
+      redirect: 'manual',
     });
 
     if (!res.ok) {

@@ -128,6 +128,11 @@ describe('vLLM SSH+MCP Hybrid Router (orbital_station -> Lucy_01 fallback)', () 
 
   it('validates SSH targets, MCP endpoints, tunnel ports, and blocks metadata URLs', () => {
     assert.equal(isSafeServerEndpointUrl('http://169.254.169.254/latest/meta-data'), null);
+    assert.equal(isSafeServerEndpointUrl('http://127.0.0.1:3000/'), null);
+    assert.equal(isSafeServerEndpointUrl('http://10.0.0.8/v1'), null);
+    assert.equal(isSafeServerEndpointUrl('http://[::1]/v1'), null);
+    assert.equal(isSafeServerEndpointUrl('http://localhost:3000/v1'), null);
+    assert.equal(isSafeServerEndpointUrl('http://user:pass@example.com/v1'), null);
     assert.equal(isSafeServerEndpointUrl('javascript:alert(1)'), null);
     assert.equal(
       isSafeServerEndpointUrl('https://vllm.orbital-station.example/'),

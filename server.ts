@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import dns from 'node:dns/promises';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -476,6 +477,44 @@ function isAuthorizedWebhook(req: express.Request): boolean {
   const bufB = Buffer.from(candidate, 'utf8');
   if (bufA.length !== bufB.length) return false;
   return crypto.timingSafeEqual(bufA, bufB);
+}
+
+function isAuthorizedAdminRequest(req: express.Request): boolean {
+  const expected = process.env.SHADOW_ADMIN_TOKEN?.trim();
+  const auth = req.header('authorization') ?? '';
+  if (expected) {
+    const candidate = `Bearer ${expected}`;
+    const bufA = Buffer.from(auth, 'utf8');
+    const bufB = Buffer.from(candidate, 'utf8');
+    return bufA.length === bufB.length && crypto.timingSafeEqual(bufA, bufB);
+  }
+
+  const remoteAddress = req.socket.remoteAddress ?? '';
+  const forwardedFor = req.header('x-forwarded-for');
+  const isLoopback =
+    remoteAddress === '127.0.0.1' ||
+    remoteAddress === '::1' ||
+    remoteAddress === '::ffff:127.0.0.1';
+  if (!isLoopback || forwardedFor) return false;
+  return auth.length === 0;
+}
+
+async function isSafeRemoteServerUrl(rawUrl: unknown): Promise<boolean> {
+  if (typeof rawUrl !== 'string' || !rawUrl.trim()) return true;
+  const normalized = isSafeServerEndpointUrl(rawUrl);
+  if (!normalized) return false;
+  let parsed: URL;
+  try {
+    parsed = new URL(normalized);
+  } catch {
+    return false;
+  }
+  try {
+    const addresses = await dns.lookup(parsed.hostname, { all: true, verbatim: true });
+    return addresses.length > 0 && addresses.every(({ address }) => isSafeServerEndpointUrl(`${parsed.protocol}//${address}${parsed.pathname}`) !== null);
+  } catch {
+    return false;
+  }
 }
 
 // Zewnętrzne API Gemini jest zablokowane — jedynym aktywnym silnikiem jest lokalny Omega 97 (A97-Omega-Relational-Resonance-V8).
@@ -3899,6 +3938,13 @@ async function startServer(): Promise<void> {
   });
 
   app.post('/api/kernel/exec', async (req, res) => {
+    if (!isAuthorizedAdminRequest(req)) {
+      res.status(403).json({
+        ok: false,
+        error: 'Dostęp do wykonania poleceń jądra wymagany jest żeton SHADOW_ADMIN_TOKEN.',
+      });
+      return;
+    }
     if (!isLocalOperationPermitted(vmState)) {
       const blocked = recordDoubleVpnBlockedAttempt(vmState, 'POST /api/kernel/exec');
       vmState = blocked.state;
@@ -4328,8 +4374,28 @@ async function startServer(): Promise<void> {
     });
   });
 
-  app.post('/api/vm/vllm-hybrid', (req, res) => {
+  app.post('/api/vm/vllm-hybrid', async (req, res) => {
+    if (!isAuthorizedAdminRequest(req)) {
+      res.status(403).json({
+        ok: false,
+        error: 'Zmiana konfiguracji vLLM wymaga uwierzytelnionego operatora.',
+      });
+      return;
+    }
     const rawPatch = (req.body && typeof req.body === 'object' ? req.body : {}) as VllmHybridPatch;
+    const endpointUrls = [
+      rawPatch.primary?.mcpEndpoint,
+      rawPatch.fallback?.mcpEndpoint,
+    ];
+    for (const endpointUrl of endpointUrls) {
+      if (!(await isSafeRemoteServerUrl(endpointUrl))) {
+        res.status(400).json({
+          ok: false,
+          error: 'Adres endpointu prowadzi do sieci lokalnej lub zastrzeżonego zasobu.',
+        });
+        return;
+      }
+    }
     const primaryCheck = validateOmega97ModelSelection(rawPatch.primary?.vllmModel);
     if (!primaryCheck.ok) {
       res.status(403).json({ ok: false, blocked: true, error: primaryCheck.error, state: vmState });
@@ -10459,9 +10525,10 @@ async function startServer(): Promise<void> {
     // fs.watch optional if host kernel limits inotify watches
   }
 
-  httpServer.listen(PORT, '0.0.0.0', () => {
+  const listenHost = process.env.HOST?.trim() || '127.0.0.1';
+  httpServer.listen(PORT, listenHost, () => {
     console.log(
-      `[orbital_station] Live Transmission Server listening on http://0.0.0.0:${PORT} (WS: /ws/live-transmission -> ${vmState.endpoint.vmName})`
+      `[orbital_station] Live Transmission Server listening on http://${listenHost}:${PORT} (WS: /ws/live-transmission -> ${vmState.endpoint.vmName})`
     );
     // Run startup auto-sync + pending /root directives right after binding port 3000 so healthchecks never stall
     void synchronizeSystemWithAutoRoot(
