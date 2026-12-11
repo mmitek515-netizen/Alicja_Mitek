@@ -1,0 +1,21 @@
+{
+  "moduleId": "STATE-MATRIX-O1-SIGMA-97-V1",
+  "displayName": "Matryca Stanów O(1) & Sygnał Σ · Fizyka, Chemia, Debug, Dark Silicon",
+  "version": "1.0.0-DETERMINISM-SIGMA",
+  "vmTarget": "Linux_Shadow_SI_VM",
+  "deployedInVm": true,
+  "status": "DEPLOYED_DETERMINISTIC",
+  "deployedAt": "2026-12-11T18:56:49.037Z",
+  "lastUpdatedAt": "2026-12-11T18:56:49.037Z",
+  "totalO1Readouts": 3,
+  "protocol97BoundKey": "11122322111",
+  "cppSourcePath": "linux_shadow_si_vm/state_matrix_sigma/state_matrix_o1_sigma.cpp",
+  "databaseMirrorPath": "data/state_matrix_sigma.json",
+  "wingHashO1": "O1-WING-7966581D",
+  "spaceHashO1": "O1-NAV-4229567A",
+  "chemistryHashO1": "O1-CHEM-6B331DC1",
+  "sigmaNonMutatingDelta": 0,
+  "sigmaDarkSiliconEnabled": true,
+  "sigmaEnergySavedPct": 39.5,
+  "serverHmacSeal": "FE78F8FE9F6F811114C706492021A83779D092E6777B1C34969668AB09D007F8C9E98B196D1D3A22493D794D50ACD8DAAD7C25388589E6DE52AC048B59FE5AAE"
+}

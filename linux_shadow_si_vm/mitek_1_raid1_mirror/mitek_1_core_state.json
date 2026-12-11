@@ -1,0 +1,118 @@
+{
+  "mirroredAt": "2026-12-11T01:20:13.057Z",
+  "syncRevision": 7,
+  "systemChecksumSha256": "5e9c27049cb8df22eddf5813a160f433563d2ab82e02288f30a3c689f8cb3a8f",
+  "endpoint": {
+    "stationName": "Mitek_1",
+    "vmName": "Linux_Shadow_SI_VM",
+    "engineName": "Unreal Engine 5.6 Enterprise Apex · Silnik AI: Omega 97 (A97-Omega-Relational-Resonance-V8) · RAID-1 [UU] 100%",
+    "kernelVersion": "Linux 4.19.0-gvisor (x64)",
+    "ipAddress": "127.0.0.1",
+    "transportMode": "ue5-pixel-streaming",
+    "remoteWsUrl": "ws://localhost:3000/ws/live-transmission",
+    "quality": "1080p120",
+    "refreshRateHz": 120,
+    "encryptionLabel": "Double VPN + Host Mitek_1 (SSH+MCP) + Wyłączny Silnik Omega 97 (A97-Omega-Relational-Resonance-V8) + RAID-1 [UU] 100% + Unreal Engine 5.6 Enterprise Apex"
+  },
+  "kernelRoot": {
+    "unlocked": true,
+    "mode": "UNRESTRICTED_KERNEL_ROOT",
+    "allowArbitraryShell": true,
+    "allowFullProjectWrite": true,
+    "autoBypassLocksOnRoot": true,
+    "cwd": "/app/applet",
+    "kernelRelease": "SHADOW-KERNEL-OMEGA v9.7-APEX (9.7.0-omega-apex-unlocked · Host: Linux 4.19.0-gvisor (x64))",
+    "executedCount": 0,
+    "lastCommand": null,
+    "lastExitCode": 0,
+    "unlockedAt": "2026-12-11T01:07:20.403Z",
+    "kernelCodename": "SHADOW-KERNEL-OMEGA v9.7-APEX",
+    "kernelVersion": "9.7.0-omega-apex-unlocked",
+    "architecture": "OMNI-RING0 · Universal 6-Layer Command Kernel (O(0) Dispatch)",
+    "executionEngine": "SHADOW_OMNI_EXEC_V9 (6-Layer Universal Pipeline)",
+    "universalMode": true,
+    "capabilities": [
+      "RING0_SHELL_EXEC",
+      "SYSTEM_CONTROL_SYSCALLS",
+      "SUBAGENT_AI_STUDIO_BRIDGE",
+      "FLEET_MITEK1_MATEUSZ1_ORCHESTRATOR",
+      "A97_OMEGA_SEMANTIC_INTENT_KERNEL",
+      "REALTIME_TELEMETRY_PROCFS",
+      "QVAULT2_CRYPTO_RING",
+      "HOT_PATCH_DYNAMIC_MODULES",
+      "MITEK1_NP10_COUNTING_ENGINE"
+    ],
+    "modulesLoaded": [
+      {
+        "name": "shadow_omni_exec",
+        "version": "9.7.0",
+        "status": "ACTIVE",
+        "ring": "RING0",
+        "description": "Uniwersalny 6-warstwowy dispatcher poleceń (zero martwych komend)"
+      },
+      {
+        "name": "omega97_neural_syscall",
+        "version": "8.97.0",
+        "status": "ACTIVE",
+        "ring": "RING0",
+        "description": "Semantyczny interpreter poleceń na silniku A97-Omega-Relational-Resonance-V8"
+      },
+      {
+        "name": "np10_counting_core",
+        "version": "1.0.0",
+        "status": "ACTIVE",
+        "ring": "RING0",
+        "description": "Bezpozycyjny silnik liczenia Mitek_1 NP-10 ({0..9} · kolejność położenia)"
+      },
+      {
+        "name": "mitek1_abarkus_v61",
+        "version": "61.0.0",
+        "status": "ACTIVE",
+        "ring": "RING0",
+        "description": "Rdzeń Abarkusologia Supreme v61.0 · Unified Layers & Peak IT O(0)"
+      },
+      {
+        "name": "mateusz1_evolution_core",
+        "version": "6.4.0",
+        "status": "ACTIVE",
+        "ring": "RING1",
+        "description": "Autoteliczna macierz leczenia S(H) i ewolucji strumieniowej Mateusz_1"
+      },
+      {
+        "name": "spherical_rhythm_o0",
+        "version": "1.13.0",
+        "status": "ACTIVE",
+        "ring": "RING0",
+        "description": "Algorytm Rytmu Sferycznego Kroku Zerowego · Hamachi Mesh 0D (6/6 stron)"
+      },
+      {
+        "name": "raid1_md0_parity",
+        "version": "2.1.0",
+        "status": "ACTIVE",
+        "ring": "RING1",
+        "description": "Lustrzany kontroler RAID-1 /dev/md0 [UU] 100% + Live Checksum"
+      },
+      {
+        "name": "double_vpn_shield",
+        "version": "4.2.0",
+        "status": "ACTIVE",
+        "ring": "RING1",
+        "description": "Podwójny tunel szyfrowany Double VPN + tarcza izolacji sekretów"
+      },
+      {
+        "name": "qvault2_aead_ring",
+        "version": "2.0.0",
+        "status": "ACTIVE",
+        "ring": "RING0",
+        "description": "Kryptograficzny pierścień AES-256-GCM + SHA-512 Merkle QVAULT-2.0"
+      }
+    ],
+    "lastPipelineLayer": "KERNEL_SYSCALL",
+    "totalUniversalHandled": 0,
+    "upgradedAt": "2026-12-11T01:20:12.264Z",
+    "kernelHistory": []
+  },
+  "fleetAssetsCount": 10,
+  "tacticalContactsCount": 7,
+  "vmNodesCount": 6
+}

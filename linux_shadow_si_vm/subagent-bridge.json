@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "2.0.0-aistudio-subagent-bridge",
+  "subagentId": "linux-vm-rhythm-subagent",
+  "agentId": "linux_shadow_si_vm",
+  "status": "CONNECTED_AND_ACTIVE",
+  "workspaceName": "applet",
+  "engine": "A97-Omega-Relational-Resonance-V8",
+  "countingMode": "ABARKUS_PRIMARY",
+  "abarkusRecordsCount": 42,
+  "kernelBridge": "SHADOW-KERNEL-OMEGA v9.7-APEX (9.7.0-omega-apex-unlocked)",
+  "tools": [
+    "project_list_files",
+    "project_read_file",
+    "project_search_code",
+    "project_write_file",
+    "project_run_command",
+    "project_system_action"
+  ],
+  "connectedChannels": [
+    {
+      "id": "subagent_api",
+      "label": "API Subagenta AI Studio",
+      "endpoint": "POST /api/subagent/linux-vm/execute",
+      "connected": true,
+      "executionsCount": 8
+    },
+    {
+      "id": "chat",
+      "label": "Czat AI (Alicja Mitek · Omega 97)",
+      "endpoint": "POST /api/chat/send",
+      "connected": true,
+      "executionsCount": 0
+    },
+    {
+      "id": "vm_console",
+      "label": "Konsola Linux_Shadow_SI_VM",
+      "endpoint": "POST /api/vm/command",
+      "connected": true,
+      "executionsCount": 0
+    },
+    {
+      "id": "kernel_exec",
+      "label": "Jądro Ring-0 SHADOW-KERNEL-OMEGA",
+      "endpoint": "POST /api/kernel/exec",
+      "connected": true,
+      "executionsCount": 0
+    }
+  ],
+  "totalExecutions": 8,
+  "lastExecutedAt": "2026-12-11T19:05:09.927Z",
+  "syncedAt": "2026-12-11T19:05:12.774Z"
+}
